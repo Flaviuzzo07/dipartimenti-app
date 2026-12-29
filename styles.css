@@ -242,3 +242,33 @@ dialog{border-radius:22px}
 .banner{border-radius:14px;padding:12px 14px}
 .seg a{padding:9px 16px}
 .theme-btn{border-radius:14px;padding:12px}
+
+/* ---- Tema "Anteprima" (30 dic 2026): replica dello stile anteprima, selezionabile ---- */
+:root[data-theme="anteprima"]{
+  --bg:#f6f0e4; --card:#fffdf8; --card2:#fbf6ea; --line:#e0d2b2;
+  --text:#1d2940; --muted:#5f687c; --accent:#bd8626; --accent-ink:#241a04;
+  --ok:#1e7d4f; --ok-ink:#fff; --warn:#8a5f00; --bad:#b3372c;
+  --top-bg:#10233f; --header-bg:#10233f; --header-text:#f3ecdc; --header-sub:#e3b95c; --tabs-bg:rgba(16,35,63,.97); --card-p:#3c4358;
+  --danger-line:#ecc4bd; --ok-line:#bfe3cd; --warn-line:#f0dda4; --bad-line:#ecc4bd; --accent-line:#ecd9ac;
+  --toast-bg:#10233f; --banner-bg:#fdf0cd; --banner-text:#7a5510;
+  --cal-off:#b9b2a0; --pastor-1:#fdf6e0; --pastor-2:#f7ead0; --pastor-text:#4a3d1c; --pastor-title:#10233f;
+  --unread-bg:#fffaf0; --banner-ok-bg:#e2f3e8; --banner-ok-text:#14532d; --r:22px;
+}
+:root[data-theme="anteprima"] body{font-size:17px}
+:root[data-theme="anteprima"] h1,:root[data-theme="anteprima"] .brand,:root[data-theme="anteprima"] .hello h1{font-family:Georgia,'Times New Roman',serif}
+:root[data-theme="anteprima"] .top{background:linear-gradient(120deg,#16294a,#0e1f38);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+:root[data-theme="anteprima"] .card{border-radius:22px;padding:20px;border-color:#eee4d0;box-shadow:0 10px 30px rgba(58,45,20,.09),0 2px 6px rgba(58,45,20,.05)}
+:root[data-theme="anteprima"] button,:root[data-theme="anteprima"] .btn{min-height:48px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#d9a83f,#c08c26);color:#241a04}
+:root[data-theme="anteprima"] button.ghost{background:transparent;color:#10233f;border:1.5px solid #d8c9a8}
+:root[data-theme="anteprima"] button.danger{background:#fffdf8;color:#b3372c;border:1.5px solid #ecc4bd}
+:root[data-theme="anteprima"] button.ok{background:#1e7d4f;color:#fff}
+:root[data-theme="anteprima"] button.small{min-height:42px;border-radius:12px}
+:root[data-theme="anteprima"] input,:root[data-theme="anteprima"] select,:root[data-theme="anteprima"] textarea{background:#fff;border:1.5px solid #e0d2b2;border-radius:13px;min-height:50px}
+:root[data-theme="anteprima"] .tabs{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto;border:1px solid rgba(227,185,92,.35);border-radius:22px;padding:8px;box-shadow:0 24px 60px rgba(16,35,63,.20)}
+:root[data-theme="anteprima"] .tabs a{color:#b9c6dd;border-radius:15px;padding:8px 0;font-weight:700}
+:root[data-theme="anteprima"] .tabs a.on{background:linear-gradient(180deg,#d9a83f,#c08c26);color:#241a04}
+:root[data-theme="anteprima"] main{padding-bottom:150px}
+:root[data-theme="anteprima"] .auth h1{background:radial-gradient(circle at 85% 0,rgba(227,185,92,.35),transparent 55%),linear-gradient(160deg,#16294a,#0c1a30 70%);border-radius:26px 26px 0 0}
+:root[data-theme="anteprima"] .auth .sub{background:linear-gradient(160deg,#16294a,#0c1a30 70%);border-radius:0 0 26px 26px}
+:root[data-theme="anteprima"] .cal-day.sun.free{background:linear-gradient(180deg,#e9c46a,#d3a13a);color:#241a04}
+:root[data-theme="anteprima"] #toast{border:1px solid rgba(227,185,92,.35);border-radius:15px;bottom:110px}
