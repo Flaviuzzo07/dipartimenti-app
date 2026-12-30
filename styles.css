@@ -272,3 +272,24 @@ dialog{border-radius:22px}
 :root[data-theme="anteprima"] .auth .sub{background:linear-gradient(160deg,#16294a,#0c1a30 70%);border-radius:0 0 26px 26px}
 :root[data-theme="anteprima"] .cal-day.sun.free{background:linear-gradient(180deg,#e9c46a,#d3a13a);color:#241a04}
 :root[data-theme="anteprima"] #toast{border:1px solid rgba(227,185,92,.35);border-radius:15px;bottom:110px}
+
+/* Elementi anteprima: visibili solo col tema Anteprima */
+.seal,.user-chip,.hello-date,.date-badge{display:none}
+:root[data-theme="anteprima"] .seal{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,#e9c46a,#bd8626);font-size:1.25rem;margin-right:10px;box-shadow:0 10px 24px rgba(0,0,0,.35);vertical-align:middle}
+:root[data-theme="anteprima"] .brand-txt{display:inline-block;vertical-align:middle;line-height:1.15}
+:root[data-theme="anteprima"] .brand-txt small{display:block;color:#c9d4e8;font-size:.78rem;font-weight:500;margin:0}
+:root[data-theme="anteprima"] .top-right{display:flex;align-items:center;gap:10px}
+:root[data-theme="anteprima"] .bell{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);border-radius:14px;padding:8px 11px}
+:root[data-theme="anteprima"] .user-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#f3ecdc;border-radius:99px;padding:5px 14px 5px 5px;font-weight:700;font-size:.9rem}
+:root[data-theme="anteprima"] .user-chip i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#8a5aa8;color:#fff;font-style:normal;font-size:.8rem}
+:root[data-theme="anteprima"] .hello-date{display:block;color:#7a5510;font-weight:800;text-transform:capitalize;margin-bottom:2px}
+:root[data-theme="anteprima"] .pastor-card{background:radial-gradient(circle at 88% 0,rgba(227,185,92,.35),transparent 55%),linear-gradient(160deg,#16294a,#0c1a30 70%);border:0;border-radius:26px;padding:26px;box-shadow:0 24px 60px rgba(16,35,63,.20)}
+:root[data-theme="anteprima"] .pastor-card h3{color:#f3ecdc;font-family:Georgia,serif;font-size:1.55rem}
+:root[data-theme="anteprima"] .pastor-card p{color:#c9d4e8}
+:root[data-theme="anteprima"] .pastor-tag{color:#e3b95c}
+:root[data-theme="anteprima"] .shift-card{display:flex;gap:14px}
+:root[data-theme="anteprima"] .date-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 58px;height:64px;background:#f7ead0;border:1px solid #ecd9ac;border-radius:16px}
+:root[data-theme="anteprima"] .date-badge b{font-size:1.45rem;color:#10233f;line-height:1}
+:root[data-theme="anteprima"] .date-badge small{color:#7a5510;font-weight:800;letter-spacing:.06em}
+:root[data-theme="anteprima"] .shift-main{flex:1;min-width:0}
+@media(max-width:640px){:root[data-theme="anteprima"] .user-chip{display:none}}

@@ -397,8 +397,10 @@
   function shell(content, tab) {
     const t = (id, ico, lbl) => `<a href="#/${id}" class="${tab === id ? 'on' : ''}"><span>${ico}</span>${lbl}</a>`;
     const n = unread();
-    return `<header class="top"><a class="brand" href="#/home" aria-label="Vai alla Home">ADM Sabaoth<small>Dipartimenti</small></a>
-        <a class="bell" href="#/notifs" aria-label="Notifiche">🔔${n ? `<b>${n > 9 ? '9+' : n}</b>` : ''}</a></header>
+    const initials=(S.me.full_name||S.me.email||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const roleLbl=isPastor()?'Pastore':(S.depts.some(d=>isLeader(d.id))?'Responsabile':'Membro');
+    return `<header class="top"><a class="brand" href="#/home" aria-label="Vai alla Home"><span class="seal">🕊️</span><span class="brand-txt">ADM Sabaoth<small>Area dipartimenti</small></span></a>
+        <span class="top-right"><a class="bell" href="#/notifs" aria-label="Notifiche">🔔${n ? `<b>${n > 9 ? '9+' : n}</b>` : ''}</a><span class="user-chip"><i>${esc(initials)}</i>${esc((S.me.full_name||'').split(' ')[0])} · ${roleLbl}</span></span></header>
       <main>${DEMO ? '<div class="banner">Modalità demo: i dati sono solo in questo browser.</div>' : ''}${content}</main>
       <nav class="tabs">${t('home', '🏠', 'Home')}${t('dept', '⛪', 'Dipartimenti')}${isPastor() ? t('church', '🗓️', 'Chiesa') : t('avail', '🗓️', 'Calendario')}${t('events', '📅', 'Eventi')}${t('me', '👤', 'Profilo')}</nav>`;
   }
@@ -431,7 +433,7 @@
 
     return `${pastorTodo()}${pastorNews.length ? pastorNews.map(pastorCard).join('') : ''}
       ${(isPastor() || lead.length) ? '<button class="full" data-act="addNewsAny">📣 Nuovo avviso</button>' : ''}
-      <div class="hello"><h1>Ciao${first ? ', ' + esc(first) : ''} 👋</h1>
+      <div class="hello"><div class="hello-date">${esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</div><h1>Ciao${first ? ', ' + esc(first) : ''} 👋</h1>
       <p>${isPastor() ? 'Vista pastore: vedi e gestisci tutti i dipartimenti.' : 'Ecco cosa c\'è in programma per te.'}</p></div>
       ${noDept ? `<div class="card"><h3>Non sei ancora in un dipartimento</h3>
         <p>Chiedi al responsabile di aggiungerti usando questa email: <b>${esc(S.me.email)}</b></p></div>` : ''}
@@ -440,10 +442,11 @@
       ${!isPastor() && (myShiftDeptIds().length || mine.length) ? `<h2>I miei turni</h2>` : ''}
       ${mine.length ? mine.map((x) => {
         const r = roleById(x.a.role_id);
-        return `<div class="card"><h3>${esc(dayLabel(shiftDay(x.s)))}</h3>
+        const sd=new Date(x.s.starts_at);
+        return `<div class="card shift-card"><span class="date-badge"><b>${sd.getDate()}</b><small>${esc(sd.toLocaleDateString('it-IT',{month:'short'}).replace('.','').toUpperCase())}</small></span><div class="shift-main"><h3>${esc(dayLabel(shiftDay(x.s)))}</h3>
         <div class="meta">${esc(deptName(x.s.department_id))}${r ? ' · <b>' + esc(r.name) + '</b>' : ''} · ore ${fmtT(x.s.starts_at)}${r && r.call_time ? ' · arrivo ore ' + esc(r.call_time) : ''}</div>
         <div style="margin-top:6px"><span class="chip ${x.a.status}">${STATUS[x.a.status]}</span></div>${noAvailWarn(x.a, x.s)}
-        ${x.s.notes ? `<p>${esc(x.s.notes)}</p>` : ''}${rsvpButtons(x.a)}<div class="row" style="margin-top:8px">${calBtn('calShift', x.s.id)}</div></div>`;
+        ${x.s.notes ? `<p>${esc(x.s.notes)}</p>` : ''}${rsvpButtons(x.a)}<div class="row" style="margin-top:8px">${calBtn('calShift', x.s.id)}</div></div></div>`;
       }).join('') : (!isPastor() && myShiftDeptIds().length ? '<div class="empty">Nessun turno in programma.</div>' : '')}
       ${alerts.length ? `<h2>Da sistemare</h2>${alerts.slice(0, 6).map((x) => `<a class="card linkcard warn" href="#/dept/${x.d.id}/turni">
         <h3>${esc(x.d.name)} · ${esc(dayLabel(shiftDay(x.s)))}</h3><div class="meta">Mancano: ${esc(x.g.join(', '))}</div></a>`).join('')}` : ''}
