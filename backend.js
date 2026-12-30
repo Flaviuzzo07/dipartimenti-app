@@ -233,6 +233,7 @@
           });
           state.shift_assignments = state.shift_assignments.filter(function (x) { return sh.indexOf(x.shift_id) < 0; });
         }
+        if (this.t === 'announcements') state.notifications = state.notifications.filter(function (x) { return gone.indexOf(x.announcement_id) < 0; });
         if (this.t === 'events') state.event_responses = state.event_responses.filter(function (x) { return gone.indexOf(x.event_id) < 0; });
         if (this.t === 'shifts') {
           state.shift_assignments = state.shift_assignments.filter(function (x) { return gone.indexOf(x.shift_id) < 0; });

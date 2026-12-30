@@ -202,7 +202,7 @@
       }))));
     } catch (e) { /* una notifica non riuscita non deve bloccare l'azione */ }
   }
-  const everyone = () => S.profiles.filter((p) => p.role !== 'pastor').map((p) => p.id);
+  const everyone = () => S.profiles.filter((p) => p.role !== 'pastor' && p.approved !== false).map((p) => p.id);
 
   async function markRead(ids) {
     S.notifs.forEach((n) => { if (ids.indexOf(n.id) >= 0) n.read = true; });
@@ -475,9 +475,9 @@
         ${d.description ? `<p>${esc(d.description)}</p>` : ''}
         ${isMember(d.id) ? `<div class="meta">${n} ${n === 1 ? 'persona' : 'persone'}</div>` : ''}</a>`;
     };
-    const mine = S.depts.filter((d) => isLeader(d.id));
-    const member = S.depts.filter((d) => !isLeader(d.id) && isMember(d.id));
-    const others = S.depts.filter((d) => !isMember(d.id));
+    const mine = isPastor() ? [] : S.depts.filter((d) => isLeader(d.id));
+    const member = isPastor() ? [] : S.depts.filter((d) => !isLeader(d.id) && isMember(d.id));
+    const others = isPastor() ? S.depts : S.depts.filter((d) => !isMember(d.id));
     const section = (title, list) => list.length ? `<h2 class="dept-section">${title}</h2>${list.map(card).join('')}` : '';
     return `<h2>Dipartimenti ${isPastor() ? '<span><button class="add" data-act="goPeople">👥 Persone</button> <button class="add" data-act="addDept">+ Nuovo</button></span>' : ''}</h2>
       ${S.depts.length ? section('⭐ I miei dipartimenti da responsabile', mine)
@@ -1351,9 +1351,9 @@
         const x = S.shifts.find((y) => y.id === a.shift_id);
         return x && x.department_id === s.department_id && monthKey(new Date(x.starts_at)) === monthKey(new Date(s.starts_at));
       }).length;
-      const mems = S.members.filter((m) => m.department_id === s.department_id && taken.indexOf(m.user_id) < 0 && abl(m))
+      const mems = S.members.filter((m) => m.department_id === s.department_id && taken.indexOf(m.user_id) < 0 && abl(m) && !busy.has(m.user_id))
         .sort((a, b) => rank(a) - rank(b) || monthCount(a.user_id) - monthCount(b.user_id) || nameOf(a.user_id).localeCompare(nameOf(b.user_id)));
-      if (!mems.length) return toast(role ? `Nessuno nel dipartimento sa fare ${role.name} (o sono già in questo turno). Assegna il ruolo dalla scheda della persona.` : 'Tutte le persone del dipartimento sono già in questo turno.');
+      if (!mems.length) return toast(role ? `Nessuno disponibile per ${role.name}: chi sa farlo è già in questo turno o impegnato quel giorno in un altro dipartimento.` : 'Tutte le persone del dipartimento sono già in questo turno.');
       const lbl = ['disponibile', 'non ha indicato questo giorno', 'non ha questo ruolo', 'già impegnato quel giorno'];
       openForm({
         title: role ? `Chi fa ${role.name}?` : 'Chi aggiungi al turno?', submit: 'Assegna',
