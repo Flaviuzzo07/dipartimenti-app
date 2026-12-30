@@ -1188,7 +1188,13 @@
       toast('File scaricato (si apre con Excel).');
     },
     demoLogin: async (d) => { await db.auth.signInWithPassword({ email: d.email, password: 'demo' }); S.ui.popDone = false; setHash('#/home'); boot(); },
-    logout: async () => { await db.auth.signOut(); S.me = null; S.user = null; S.ui.popDone = false; setHash(''); renderAuth(); },
+    logout: async () => {
+      // Uscendo, questo telefono smette di ricevere le notifiche di questo account
+      try { const sub = await pushSub();
+        if (sub) { try { await db.from('push_subscriptions').delete().eq('endpoint', sub.endpoint); } catch (e) {}
+          await sub.unsubscribe(); } } catch (e) {}
+      await db.auth.signOut(); S.me = null; S.user = null; S.ui.popDone = false; setHash(''); renderAuth();
+    },
     demoReset: async () => { if (confirm('Ripristinare i dati demo?')) { db.demoReset(); setHash(''); S.me = null; S.ui.popDone = false; boot(); } },
     goPeople: () => setHash('#/people'),
     setMonth: (d) => { S.ui.month = shiftMonth(S.ui.month, +d.delta); render(); },
