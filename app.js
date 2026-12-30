@@ -365,7 +365,7 @@
     const mine = as.find((a) => a.user_id === S.me.id);
     const past = ts(s.starts_at) < Date.now() - 6 * 3600e3;
     const person = (a) => `<span class="chip ${a.status} ${a.user_id === S.me.id ? 'me' : ''}">${a.user_id === S.me.id ? 'Tu' : esc(nameOf(a.user_id))}
-      <small>${STATUS[a.status]}</small>${lead ? ` <a data-act="unassign" data-id="${a.id}" title="Rimuovi">✕</a>` : ''}</span>`;
+      <small>${a.user_id === S.me.id && a.status === 'declined' ? 'non puoi' : a.user_id === S.me.id && a.status === 'confirmed' ? 'hai confermato' : STATUS[a.status]}</small>${lead ? ` <a data-act="unassign" data-id="${a.id}" title="Rimuovi">✕</a>` : ''}</span>`;
     const slotBtn = (roleId, label, cls) => lead
       ? `<button class="slot ${cls}" data-act="assignSlot" data-shift="${s.id}" data-role="${roleId || ''}">${label}</button>`
       : (cls === 'empty' ? (canOffer(s, roleId) ? `<button class="slot empty" data-act="volunteer" data-shift="${s.id}" data-role="${roleId || ''}">🙋 Mi offro</button>` : '<span class="slot gap">Da coprire</span>') : '');
