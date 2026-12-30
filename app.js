@@ -41,6 +41,9 @@
   const STATUS = { pending: 'in attesa', confirmed: 'confermato', declined: 'non può' };
   const KIND_ICON = { church: '📣', shift: '🗓️', event: '📅', dept: '👥', warning: '⚠️', news: '📰', info: '🔔', approval: '🙋' };
 
+  // Nome e cognome con prime lettere maiuscole: "mario rossi" -> "Mario Rossi"
+  const capName = (s) => String(s || '').trim().replace(/\s+/g, ' ')
+    .toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
   // ---------- stile / tema colore (scelta personale, salvata sul telefono) ----------
   const THEMES = [
     { id: 'avorio', name: 'Avorio', desc: 'Chiaro e caldo · predefinito', dots: ['#f7f2e7', '#1d2742', '#b9822e'] },
@@ -1115,7 +1118,7 @@
       const btn = e.target.querySelector('button');
       btn.disabled = true;
       const r = reg
-        ? await db.auth.signUp({ email: f.email, password: f.password, options: { data: { full_name: f.name } } })
+        ? await db.auth.signUp({ email: f.email, password: f.password, options: { data: { full_name: capName(f.name) } } })
         : await db.auth.signInWithPassword({ email: f.email, password: f.password });
       btn.disabled = false;
       if (r.error) return toast(r.error.message);
@@ -1668,7 +1671,7 @@
       fields: [{ name: 'full_name', label: 'Nome e cognome', required: true }, { name: 'phone', label: 'Telefono', type: 'tel' }],
       values: S.me,
       onSubmit: async (f) => {
-        await run(db.rpc('update_my_profile', { n: f.full_name.trim(), p: f.phone.trim() }));
+        await run(db.rpc('update_my_profile', { n: capName(f.full_name), p: f.phone.trim() }));
         await refresh();
         toast('Dati salvati.');
       }
