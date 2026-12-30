@@ -1280,7 +1280,8 @@
       const fresh = audience.filter((u) => !already.has(u));
       if (!fresh.length) return toast('Nessuna persona nuova: tutti lo hanno già ricevuto.');
       if (!confirm(`Rimandare questo avviso a ${fresh.length} ${fresh.length === 1 ? 'persona nuova' : 'persone nuove'}?`)) return;
-      await notify(fresh, { kind: n.department_id ? 'news' : 'church', title: n.title,
+      await notify(fresh, { kind: n.department_id ? 'news' : 'church',
+        title: (n.department_id ? `📣 ${deptName(n.department_id)}: ` : '📣 Dal Pastore: ') + n.title,
         body: (n.body || '').slice(0, 280), link: n.department_id ? `#/dept/${n.department_id}/avvisi` : '#/home',
         announcement_id: n.id });
       await refresh();
@@ -1725,7 +1726,8 @@
     const leaders = (recipients && recipients.length) ? recipients
       : [...new Set(S.members.filter((m) => m.role === 'leader').map((m) => m.user_id))];
     await notify(leadersOnly ? leaders : (dept ? deptPeople(dept) : everyone()), {
-      kind: dept ? 'news' : 'church', title: f.title.trim(), body: f.body.slice(0, 280),
+      kind: dept ? 'news' : 'church',
+      title: (dept ? `📣 ${deptName(dept)}: ` : '📣 Dal Pastore: ') + f.title.trim(), body: f.body.slice(0, 280),
       link: dept ? `#/dept/${dept}/avvisi` : '#/home', announcement_id: annId
     });
   }
