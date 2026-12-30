@@ -123,6 +123,7 @@
     S.events = res[4].data; S.shifts = res[5].data; S.assigns = res[6].data; S.news = res[7].data;
     S.avail = res[8].data; S.notifs = res[9].data; S.responses = (res[10] && res[10].data) || []; S.rules = (res[11] && res[11].data) || [];
     S.me = S.profiles.find((p) => p.id === S.user.id) || null;
+    if (typeof pushReconcile === 'function') pushReconcile();
     S.readStats = [];
     if (S.me && S.me.role === 'pastor') {
       try { const rr = await db.rpc('announcement_reads', {}); S.readStats = (rr && rr.data) || []; } catch (e) { /* niente */ }
@@ -833,6 +834,19 @@
   async function pushSub() {
     const reg = await navigator.serviceWorker.getRegistration();
     return reg ? reg.pushManager.getSubscription() : null;
+  }
+  // Se su questo telefono le notifiche erano attive per un ALTRO account, staccale:
+  // altrimenti continuano ad arrivare le sue anche dopo il cambio account.
+  async function pushReconcile() {
+    try {
+      if (!S.me || !('serviceWorker' in navigator)) return;
+      const sub = await pushSub();
+      if (!sub) return;
+      const r = await db.from('push_subscriptions').select('endpoint').eq('endpoint', sub.endpoint);
+      if (r && r.data && r.data.length) return; // è già di questo account
+      try { await db.rpc('delete_push', { e: sub.endpoint }); } catch (e) {}
+      await sub.unsubscribe();
+    } catch (e) { /* ignora */ }
   }
   async function pushRefreshUi() {
     const st = $('#pushState'); if (!st) return;
