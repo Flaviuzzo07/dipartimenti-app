@@ -298,3 +298,5 @@ dialog{border-radius:22px}
 :root[data-theme="anteprima"] .cal-day.sun{background:#fffdf8;border:2px dashed #c9b98f;color:#8a7a52;font-weight:700}
 :root[data-theme="anteprima"] .cal-day.sun.free{background:linear-gradient(180deg,#1e7d4f,#14532d);border:2px solid #14532d;color:#fff;box-shadow:0 4px 12px rgba(20,83,45,.35)}
 :root[data-theme="anteprima"] .cal-day{color:#c9bfa5}
+:root[data-theme="anteprima"] .legend span:nth-child(1) i{background:linear-gradient(180deg,#1e7d4f,#14532d)!important;border:2px solid #14532d}
+:root[data-theme="anteprima"] .legend span:nth-child(2) i{background:#fffdf8!important;border:2px dashed #c9b98f!important}
