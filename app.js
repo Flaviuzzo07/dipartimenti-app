@@ -311,7 +311,7 @@
       const yes = resp.filter((r) => r.status === 'confirmed').map((r) => r.user_id);
       const no = resp.filter((r) => r.status === 'declined').map((r) => r.user_id);
       const wait = aud.filter((u) => yes.indexOf(u) < 0 && no.indexOf(u) < 0);
-      const list = (a) => a.map((u) => `<span class="chip">${esc(nameOf(u))}</span>`).join('') || '<span class="meta">nessuno</span>';
+      const list = (a) => a.map((u) => `<span class="chip">${u === S.me.id ? 'Tu' : esc(nameOf(u))}</span>`).join('') || '<span class="meta">nessuno</span>';
       h += `<div class="meta" style="margin-top:8px">Ci sono (${yes.length}): </div>${list(yes)}
         <div class="meta" style="margin-top:6px">Non possono (${no.length}): </div>${list(no)}
         <div class="meta" style="margin-top:6px">Non hanno risposto (${wait.length}): </div>${list(wait)}`;
@@ -359,7 +359,7 @@
     const lead = isLeader(s.department_id);
     const mine = as.find((a) => a.user_id === S.me.id);
     const past = ts(s.starts_at) < Date.now() - 6 * 3600e3;
-    const person = (a) => `<span class="chip ${a.status} ${a.user_id === S.me.id ? 'me' : ''}">${esc(nameOf(a.user_id))}
+    const person = (a) => `<span class="chip ${a.status} ${a.user_id === S.me.id ? 'me' : ''}">${a.user_id === S.me.id ? 'Tu' : esc(nameOf(a.user_id))}
       <small>${STATUS[a.status]}</small>${lead ? ` <a data-act="unassign" data-id="${a.id}" title="Rimuovi">✕</a>` : ''}</span>`;
     const slotBtn = (roleId, label, cls) => lead
       ? `<button class="slot ${cls}" data-act="assignSlot" data-shift="${s.id}" data-role="${roleId || ''}">${label}</button>`
@@ -539,7 +539,7 @@
         const p = S.profiles.find((x) => x.id === m.user_id);
         const phone = p && p.phone ? `<div class="meta"><a href="tel:${esc(p.phone.replace(/\s+/g, ''))}">${esc(p.phone)}</a></div>` : '';
         const mr = memRoles(m).map((r) => `<span class="chip">${esc(roleById(r).name)}</span>`).join('');
-        return `<div class="card"><div class="row"><div class="grow"><h3>${esc(nameOf(m.user_id))}
+        return `<div class="card"><div class="row"><div class="grow"><h3>${m.user_id === S.me.id ? 'Tu' : esc(nameOf(m.user_id))}
           ${m.role === 'leader' ? '<span class="chip leader">Responsabile</span>' : ''}</h3>${phone}</div></div>
           ${rs.length ? `<div style="margin-top:6px">${mr || (lead ? '<span class="meta">Nessun ruolo assegnato</span>' : '')}</div>` : ''}
           ${lead ? `<div class="row" style="margin-top:10px">
@@ -575,7 +575,7 @@
       }).join('');
       return `<div class="card"><div class="row"><h3 class="grow">${esc(dayLabel(s))}</h3>
         <span class="chip ${free.length ? 'confirmed' : 'declined'}">${free.length}/${mem.length}</span></div>
-        <div style="margin-top:6px">${free.length ? free.map((m) => `<span class="chip">${esc(nameOf(m.user_id))}</span>`).join('')
+        <div style="margin-top:6px">${free.length ? free.map((m) => `<span class="chip">${m.user_id === S.me.id ? 'Tu' : esc(nameOf(m.user_id))}</span>`).join('')
           : `<span class="meta">Nessuno ha segnato ${dw === 0 ? 'questa' : 'questo'} ${esc(DOW[dw])}</span>`}</div>${warns}</div>`;
     }).join('');
   }
@@ -1333,9 +1333,9 @@
         const x = S.shifts.find((y) => y.id === a.shift_id);
         return x && x.department_id === s.department_id && monthKey(new Date(x.starts_at)) === monthKey(new Date(s.starts_at));
       }).length;
-      const mems = S.members.filter((m) => m.department_id === s.department_id && taken.indexOf(m.user_id) < 0)
+      const mems = S.members.filter((m) => m.department_id === s.department_id && taken.indexOf(m.user_id) < 0 && abl(m))
         .sort((a, b) => rank(a) - rank(b) || monthCount(a.user_id) - monthCount(b.user_id) || nameOf(a.user_id).localeCompare(nameOf(b.user_id)));
-      if (!mems.length) return toast('Tutte le persone del dipartimento sono già in questo turno.');
+      if (!mems.length) return toast(role ? `Nessuno nel dipartimento sa fare ${role.name} (o sono già in questo turno). Assegna il ruolo dalla scheda della persona.` : 'Tutte le persone del dipartimento sono già in questo turno.');
       const lbl = ['disponibile', 'non ha indicato questo giorno', 'non ha questo ruolo', 'già impegnato quel giorno'];
       openForm({
         title: role ? `Chi fa ${role.name}?` : 'Chi aggiungi al turno?', submit: 'Assegna',
