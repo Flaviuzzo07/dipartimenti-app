@@ -44,6 +44,9 @@
   // Nome e cognome con prime lettere maiuscole: "mario rossi" -> "Mario Rossi"
   const capName = (s) => String(s || '').trim().replace(/\s+/g, ' ')
     .toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, p, c) => p + c.toUpperCase());
+  // Niente zoom con le dita: la pagina resta fissa come una vera app
+  ['gesturestart','gesturechange','gestureend'].forEach((ev)=>document.addEventListener(ev,(e)=>e.preventDefault(),{passive:false}));
+  document.addEventListener('touchmove',(e)=>{ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
   // ---------- stile / tema colore (scelta personale, salvata sul telefono) ----------
   const THEMES = [
     { id: 'avorio', name: 'Avorio', desc: 'Chiaro e caldo · predefinito', dots: ['#f7f2e7', '#1d2742', '#b9822e'] },
