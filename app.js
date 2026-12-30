@@ -459,15 +459,23 @@
   }
 
   function viewDepts() {
+    const card = (d) => {
+      const n = S.members.filter((m) => m.department_id === d.id).length;
+      const m = myMem(d.id);
+      return `<a class="card linkcard" href="#/dept/${d.id}/turni"><div class="row"><h3 class="grow">${esc(d.name)}</h3>
+        ${m ? `<span class="chip ${m.role === 'leader' ? 'leader' : ''}">${m.role === 'leader' ? 'Responsabile' : 'Ne faccio parte'}</span>` : ''}</div>
+        ${d.description ? `<p>${esc(d.description)}</p>` : ''}
+        ${isMember(d.id) ? `<div class="meta">${n} ${n === 1 ? 'persona' : 'persone'}</div>` : ''}</a>`;
+    };
+    const mine = S.depts.filter((d) => isLeader(d.id));
+    const member = S.depts.filter((d) => !isLeader(d.id) && isMember(d.id));
+    const others = S.depts.filter((d) => !isMember(d.id));
+    const section = (title, list) => list.length ? `<h2 class="dept-section">${title}</h2>${list.map(card).join('')}` : '';
     return `<h2>Dipartimenti ${isPastor() ? '<span><button class="add" data-act="goPeople">👥 Persone</button> <button class="add" data-act="addDept">+ Nuovo</button></span>' : ''}</h2>
-      ${S.depts.length ? S.depts.map((d) => {
-        const n = S.members.filter((m) => m.department_id === d.id).length;
-        const m = myMem(d.id);
-        return `<a class="card linkcard" href="#/dept/${d.id}/turni"><div class="row"><h3 class="grow">${esc(d.name)}</h3>
-          ${m ? `<span class="chip ${m.role === 'leader' ? 'leader' : ''}">${m.role === 'leader' ? 'Responsabile' : 'Ne faccio parte'}</span>` : ''}</div>
-          ${d.description ? `<p>${esc(d.description)}</p>` : ''}
-          ${isMember(d.id) ? `<div class="meta">${n} ${n === 1 ? 'persona' : 'persone'}</div>` : ''}</a>`;
-      }).join('') : '<div class="empty">Nessun dipartimento ancora creato.</div>'}`;
+      ${S.depts.length ? section('⭐ I miei dipartimenti da responsabile', mine)
+        + section('I miei dipartimenti', member)
+        + section((mine.length || member.length) ? 'Altri dipartimenti' : 'Tutti i dipartimenti', others)
+        : '<div class="empty">Nessun dipartimento ancora creato.</div>'}`;
   }
 
   function viewDept(id, tab) {
