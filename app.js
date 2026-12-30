@@ -285,7 +285,12 @@
       ? `<div class="meta" style="margin-top:8px">👁 Letto da <b>${st.read_count} su ${st.total}</b>${st.read_count < st.total
           ? ` · <a data-act="readWho" data-id="${n.id}">chi manca?</a>` : ' · tutti ✅'}</div>`
       : '<div class="meta" style="margin-top:8px">👁 Nessun destinatario ancora</div>';
-    return `<div class="pastor-card"><div class="pastor-tag">📣 Dal Pastore${n.leaders_only ? ((n.recipient_ids || []).length ? ' · per alcuni responsabili' : ' · solo responsabili') : ''} · ${fmtD(n.created_at)}</div>
+    const rec = n.recipient_ids || [];
+    const who = !n.leaders_only ? '' : rec.length
+      ? (isPastor() ? ' · solo per ' + rec.map((u) => nameOf(u)).join(', ')
+        : (rec.length === 1 && rec[0] === S.me.id ? ' · solo per te' : ' · per alcuni responsabili'))
+      : ' · solo responsabili';
+    return `<div class="pastor-card"><div class="pastor-tag">📣 Dal Pastore${who} · ${fmtD(n.created_at)}</div>
       <h3>${esc(n.title)}</h3>${n.body ? `<p>${esc(n.body)}</p>` : ''}${stats}
       ${isPastor() ? `<div class="row end" style="margin-top:8px"><button class="danger small" data-act="resendNews" data-id="${n.id}">↗ Rimanda ai nuovi</button><button class="danger small" data-act="delNews" data-id="${n.id}">Rimuovi</button></div>` : ''}</div>`;
   }
