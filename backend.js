@@ -264,6 +264,9 @@
           me.full_name = args.n; me.phone = args.p; save();
           return Promise.resolve({ data: null, error: null });
         }
+        if (name === 'announcement_recipient_ids') {
+          return Promise.resolve({ data: state.notifications.filter(n => n.announcement_id === (args && args.ann)).map(n => ({ user_id: n.user_id })), error: null });
+        }
         if (name === 'announcement_reads') {
           var byAnn = {};
           state.notifications.forEach(function (n) {

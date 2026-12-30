@@ -283,7 +283,7 @@
       : '<div class="meta" style="margin-top:8px">👁 Nessun destinatario ancora</div>';
     return `<div class="pastor-card"><div class="pastor-tag">📣 Dal Pastore${n.leaders_only ? ((n.recipient_ids || []).length ? ' · per alcuni responsabili' : ' · solo responsabili') : ''} · ${fmtD(n.created_at)}</div>
       <h3>${esc(n.title)}</h3>${n.body ? `<p>${esc(n.body)}</p>` : ''}${stats}
-      ${isPastor() ? `<div class="row end" style="margin-top:8px"><button class="danger small" data-act="delNews" data-id="${n.id}">Rimuovi</button></div>` : ''}</div>`;
+      ${isPastor() ? `<div class="row end" style="margin-top:8px"><button class="ghost small" data-act="resendNews" data-id="${n.id}">↗ Rimanda ai nuovi</button><button class="danger small" data-act="delNews" data-id="${n.id}">Rimuovi</button></div>` : ''}</div>`;
   }
 
   const audience = (e) => (e.department_id ? deptPeople(e.department_id) : everyone());
@@ -1259,6 +1259,23 @@
       showInfo('Non l\'hanno ancora letto', missing.length
         ? `<p>${missing.map((x) => esc(x)).join('<br>')}</p><p class="meta">Letto da ${st.read_count} su ${st.total}.</p>`
         : '<p>Tutti l\'hanno letto ✅</p>');
+    },
+    resendNews: async (d) => {
+      const n = S.news.find((x) => x.id === d.id);
+      if (!n) return;
+      const r = await db.rpc('announcement_recipient_ids', { ann: n.id });
+      const already = new Set(((r && r.data) || []).map((u) => u.user_id || u));
+      const leaders = (n.recipient_ids && n.recipient_ids.length) ? n.recipient_ids
+        : [...new Set(S.members.filter((m) => m.role === 'leader').map((m) => m.user_id))];
+      const audience = n.leaders_only ? leaders : (n.department_id ? deptPeople(n.department_id) : everyone());
+      const fresh = audience.filter((u) => !already.has(u));
+      if (!fresh.length) return toast('Nessuna persona nuova: tutti lo hanno già ricevuto.');
+      if (!confirm(`Rimandare questo avviso a ${fresh.length} ${fresh.length === 1 ? 'persona nuova' : 'persone nuove'}?`)) return;
+      await notify(fresh, { kind: n.department_id ? 'news' : 'church', title: n.title,
+        body: (n.body || '').slice(0, 280), link: n.department_id ? `#/dept/${n.department_id}/avvisi` : '#/home',
+        announcement_id: n.id });
+      await refresh();
+      toast(`Avviso rimandato a ${fresh.length} ${fresh.length === 1 ? 'persona' : 'persone'} ✅`);
     },
 
     // eventi
