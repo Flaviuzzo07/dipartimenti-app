@@ -49,11 +49,10 @@
   document.addEventListener('touchmove',(e)=>{ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
   // ---------- stile / tema colore (scelta personale, salvata sul telefono) ----------
   const THEMES = [
-    { id: 'avorio', name: 'Avorio', desc: 'Chiaro e caldo · predefinito', dots: ['#f7f2e7', '#1d2742', '#b9822e'] },
+    { id: 'avorio', name: 'Avorio e oro', desc: 'Predefinito', dots: ['#f6f0e4', '#10233f', '#bd8626'] },
     { id: 'notte', name: 'Notte e oro', desc: 'Scuro e oro', dots: ['#0d1220', '#161d31', '#d9a94f'] },
     { id: 'oliva', name: 'Oliva e crema', desc: 'Verde salvia', dots: ['#f3f1e4', '#5c6e3c', '#c46a45'] },
-    { id: 'bordeaux', name: 'Bordeaux e sabbia', desc: 'Elegante', dots: ['#f8f0e9', '#7a2436', '#c99a5b'] },
-    { id: 'anteprima', name: 'Anteprima', desc: 'Come la bozza mostrata', dots: ['#f6f0e4', '#10233f', '#bd8626'] }
+    { id: 'bordeaux', name: 'Bordeaux e sabbia', desc: 'Elegante', dots: ['#f8f0e9', '#7a2436', '#c99a5b'] }
   ];
   const currentTheme = () => {
     const t = document.documentElement.dataset.theme;
@@ -1168,7 +1167,7 @@
       document.documentElement.dataset.theme = d.id;
       try { localStorage.setItem('adm_theme', d.id); } catch (e) { /* ignora */ }
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', { avorio: '#1d2742', notte: '#0a0f1c', oliva: '#2e3a24', bordeaux: '#3d1f26', anteprima: '#10233f' }[d.id]);
+      if (meta) meta.setAttribute('content', { avorio: '#10233f', notte: '#0a0f1c', oliva: '#2e3a24', bordeaux: '#3d1f26' }[d.id]);
       if (S.me) render(); else renderAuth(S.ui.authMode);
       toast('Stile salvato su questo telefono 🎨');
     },

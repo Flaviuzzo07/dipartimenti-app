@@ -2,7 +2,7 @@
    Predefinito: Avorio (scelto da Matteo il 29 dic 2026). */
 :root[data-theme="notte"]{
   --bg:#0d1220; --card:#161d31; --card2:#1e2740; --line:#2c3757;
-  --text:#f4f1ea; --muted:#a7aec4; --accent:#d9a94f; --accent-ink:#1a1306;
+  --text:#f4f1ea; --muted:#a7aec4; --accent:#d9a94f; --accent2:#b9822e; --tabs-text:#b9c6dd; --accent-ink:#1a1306;
   --ok:#4cc38a; --ok-ink:#052014; --warn:#e0b84c; --bad:#e5604f;
   --top-bg:#0a0f1c; --header-bg:#0a0f1c; --header-text:#f4f1ea; --header-sub:#d9a94f; --tabs-bg:#0a0f1c; --card-p:#d8d5cc;
   --danger-line:#5a2a24; --ok-line:#235a40; --warn-line:#5a4a1e; --bad-line:#5a2a24; --accent-line:#5c4620;
@@ -12,10 +12,10 @@
   --r:18px;
 }
 :root,:root[data-theme="avorio"]{
-  --bg:#f7f2e7; --card:#fffdf8; --card2:#f1e9d8; --line:#e2d7bf;
-  --text:#1d2742; --muted:#6b7288; --accent:#b9822e; --accent-ink:#fff8ea;
+  --bg:#f6f0e4; --card:#fffdf8; --card2:#fbf6ea; --line:#e0d2b2;
+  --text:#1d2940; --muted:#5f687c; --accent:#bd8626; --accent2:#d9a83f; --tabs-text:#b9c6dd; --accent-ink:#241a04;
   --ok:#1e7d4f; --ok-ink:#ffffff; --warn:#9a6b12; --bad:#b3382a;
-  --top-bg:#1d2742; --header-bg:#1d2742; --header-text:#f7f2e7; --header-sub:#d9a94f; --tabs-bg:#fffdf8; --card-p:#3c4358;
+  --top-bg:#10233f; --header-bg:#10233f; --header-text:#f3ecdc; --header-sub:#e3b95c; --tabs-bg:rgba(16,35,63,.97); --card-p:#3c4358;
   --danger-line:#e3b3ab; --ok-line:#a9d6bd; --warn-line:#e3cf9a; --bad-line:#e3b3ab; --accent-line:#dcc08a;
   --toast-bg:#1d2742; --banner-bg:#fdf3d8; --banner-text:#6d5310;
   --cal-off:#b9b2a0; --pastor-1:#fdf6e0; --pastor-2:#f7ead0; --pastor-text:#4a3d1c; --pastor-title:#1d2742;
@@ -24,7 +24,7 @@
 }
 :root[data-theme="oliva"]{
   --bg:#f3f1e4; --card:#fffef6; --card2:#e9ead6; --line:#d5d8ba;
-  --text:#2e3a24; --muted:#6f7760; --accent:#5c6e3c; --accent-ink:#f7f5e8;
+  --text:#2e3a24; --muted:#6f7760; --accent:#5c6e3c; --accent2:#7d9155; --tabs-text:#d8dec8; --tabs-bg:#2e3a24; --accent-ink:#f7f5e8;
   --ok:#2e7d4f; --ok-ink:#ffffff; --warn:#9a6b12; --bad:#b34a2e;
   --top-bg:#2e3a24; --header-bg:#2e3a24; --header-text:#f7f5e8; --header-sub:#c9d1a8; --tabs-bg:#fffef6; --card-p:#454f38;
   --danger-line:#e0b7a6; --ok-line:#a9d6bd; --warn-line:#e3cf9a; --bad-line:#e0b7a6; --accent-line:#b9c48f;
@@ -34,7 +34,7 @@
 }
 :root[data-theme="bordeaux"]{
   --bg:#f8f0e9; --card:#fffaf4; --card2:#f3e4d8; --line:#e6cdbd;
-  --text:#3d1f26; --muted:#826a6e; --accent:#7a2436; --accent-ink:#fdf3e7;
+  --text:#3d1f26; --muted:#826a6e; --accent:#7a2436; --accent2:#9c3a4e; --tabs-text:#e8cfc8; --tabs-bg:#3d1f26; --accent-ink:#fdf3e7;
   --ok:#1e7d4f; --ok-ink:#ffffff; --warn:#9a6b12; --bad:#b3382a;
   --top-bg:#3d1f26; --header-bg:#3d1f26; --header-text:#fdf3e7; --header-sub:#d9a7a0; --tabs-bg:#fffaf4; --card-p:#54383e;
   --danger-line:#e3b3ab; --ok-line:#a9d6bd; --warn-line:#e3cf9a; --bad-line:#e3b3ab; --accent-line:#d9a7a0;
@@ -243,64 +243,53 @@ dialog{border-radius:22px}
 .seg a{padding:9px 16px}
 .theme-btn{border-radius:14px;padding:12px}
 
-/* ---- Tema "Anteprima" (30 dic 2026): replica dello stile anteprima, selezionabile ---- */
-:root[data-theme="anteprima"]{
-  --bg:#f6f0e4; --card:#fffdf8; --card2:#fbf6ea; --line:#e0d2b2;
-  --text:#1d2940; --muted:#5f687c; --accent:#bd8626; --accent-ink:#241a04;
-  --ok:#1e7d4f; --ok-ink:#fff; --warn:#8a5f00; --bad:#b3372c;
-  --top-bg:#10233f; --header-bg:#10233f; --header-text:#f3ecdc; --header-sub:#e3b95c; --tabs-bg:rgba(16,35,63,.97); --card-p:#3c4358;
-  --danger-line:#ecc4bd; --ok-line:#bfe3cd; --warn-line:#f0dda4; --bad-line:#ecc4bd; --accent-line:#ecd9ac;
-  --toast-bg:#10233f; --banner-bg:#fdf0cd; --banner-text:#7a5510;
-  --cal-off:#b9b2a0; --pastor-1:#fdf6e0; --pastor-2:#f7ead0; --pastor-text:#4a3d1c; --pastor-title:#10233f;
-  --unread-bg:#fffaf0; --banner-ok-bg:#e2f3e8; --banner-ok-text:#14532d; --r:22px;
-}
-:root[data-theme="anteprima"] body{font-size:17px}
-:root[data-theme="anteprima"] h1,:root[data-theme="anteprima"] .brand,:root[data-theme="anteprima"] .hello h1{font-family:Georgia,'Times New Roman',serif}
-:root[data-theme="anteprima"] .top{background:linear-gradient(120deg,#16294a,#0e1f38);box-shadow:0 8px 24px rgba(0,0,0,.22)}
-:root[data-theme="anteprima"] .card{border-radius:22px;padding:20px;border-color:#eee4d0;box-shadow:0 10px 30px rgba(58,45,20,.09),0 2px 6px rgba(58,45,20,.05)}
-:root[data-theme="anteprima"] button,:root[data-theme="anteprima"] .btn{min-height:48px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,#d9a83f,#c08c26);color:#241a04}
-:root[data-theme="anteprima"] button.ghost{background:transparent;color:#10233f;border:1.5px solid #d8c9a8}
-:root[data-theme="anteprima"] button.danger{background:#fffdf8;color:#b3372c;border:1.5px solid #ecc4bd}
-:root[data-theme="anteprima"] button.ok{background:#1e7d4f;color:#fff}
-:root[data-theme="anteprima"] button.small{min-height:42px;border-radius:12px}
-:root[data-theme="anteprima"] input,:root[data-theme="anteprima"] select,:root[data-theme="anteprima"] textarea{background:#fff;border:1.5px solid #e0d2b2;border-radius:13px;min-height:50px}
-:root[data-theme="anteprima"] .tabs{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto;border:1px solid rgba(227,185,92,.35);border-radius:22px;padding:8px;box-shadow:0 24px 60px rgba(16,35,63,.20)}
-:root[data-theme="anteprima"] .tabs a{color:#b9c6dd;border-radius:15px;padding:8px 0;font-weight:700}
-:root[data-theme="anteprima"] .tabs a.on{background:linear-gradient(180deg,#d9a83f,#c08c26);color:#241a04}
-:root[data-theme="anteprima"] main{padding-bottom:150px}
-:root[data-theme="anteprima"] .auth h1{background:radial-gradient(circle at 85% 0,rgba(227,185,92,.35),transparent 55%),linear-gradient(160deg,#16294a,#0c1a30 70%);border-radius:26px 26px 0 0}
-:root[data-theme="anteprima"] .auth .sub{background:linear-gradient(160deg,#16294a,#0c1a30 70%);border-radius:0 0 26px 26px}
-:root[data-theme="anteprima"] .cal-day.sun.free{background:linear-gradient(180deg,#e9c46a,#d3a13a);color:#241a04}
-:root[data-theme="anteprima"] #toast{border:1px solid rgba(227,185,92,.35);border-radius:15px;bottom:110px}
+/* ---- Stile unico (ex Anteprima, ora predefinito): i temi cambiano solo i colori ---- */
+body{font-size:17px}
+h1,.brand,.hello h1{font-family:Georgia,'Times New Roman',serif}
+.top{background:var(--header-bg);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.card{border-radius:22px;padding:20px;border-color:var(--line);box-shadow:0 10px 30px rgba(58,45,20,.09),0 2px 6px rgba(58,45,20,.05)}
+button,.btn{min-height:48px;border-radius:14px;font-weight:800;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+button.danger{background:var(--card);color:var(--bad);border:1.5px solid var(--danger-line)}
+button.ok{background:var(--ok);color:var(--ok-ink)}
+button.small{min-height:42px;border-radius:12px}
+input,select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:13px;min-height:50px}
+.tabs{left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto;border:1px solid var(--accent-line);border-radius:22px;padding:8px;box-shadow:0 24px 60px rgba(16,35,63,.20)}
+.tabs a{color:var(--tabs-text);border-radius:15px;padding:8px 0;font-weight:700}
+.tabs a.on{background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--accent-ink)}
+main{padding-bottom:150px}
+.auth h1{background:var(--header-bg);border-radius:26px 26px 0 0}
+.auth .sub{background:var(--header-bg);border-radius:0 0 26px 26px}
 
-/* Elementi anteprima: visibili solo col tema Anteprima */
-.seal,.user-chip,.hello-date,.date-badge{display:none}
-:root[data-theme="anteprima"] .seal{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,#e9c46a,#bd8626);font-size:1.25rem;margin-right:10px;box-shadow:0 10px 24px rgba(0,0,0,.35);vertical-align:middle}
-:root[data-theme="anteprima"] .brand-txt{display:inline-block;vertical-align:middle;line-height:1.15}
-:root[data-theme="anteprima"] .brand-txt small{display:block;color:#c9d4e8;font-size:.78rem;font-weight:500;margin:0}
-:root[data-theme="anteprima"] .top-right{display:flex;align-items:center;gap:10px}
-:root[data-theme="anteprima"] .bell{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);border-radius:14px;padding:8px 11px}
-:root[data-theme="anteprima"] .user-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#f3ecdc;border-radius:99px;padding:5px 14px 5px 5px;font-weight:700;font-size:.9rem}
-:root[data-theme="anteprima"] .user-chip i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#8a5aa8;color:#fff;font-style:normal;font-size:.8rem}
-:root[data-theme="anteprima"] .hello-date{display:block;color:#7a5510;font-weight:800;text-transform:capitalize;margin-bottom:2px}
-:root[data-theme="anteprima"] .pastor-card{background:radial-gradient(circle at 88% 0,rgba(227,185,92,.35),transparent 55%),linear-gradient(160deg,#16294a,#0c1a30 70%);border:0;border-radius:26px;padding:26px;box-shadow:0 24px 60px rgba(16,35,63,.20)}
-:root[data-theme="anteprima"] .pastor-card h3{color:#f3ecdc;font-family:Georgia,serif;font-size:1.55rem}
-:root[data-theme="anteprima"] .pastor-card p{color:#c9d4e8}
-:root[data-theme="anteprima"] .pastor-tag{color:#e3b95c}
-:root[data-theme="anteprima"] .shift-card{display:flex;gap:14px}
-:root[data-theme="anteprima"] .date-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 58px;height:64px;background:#f7ead0;border:1px solid #ecd9ac;border-radius:16px}
-:root[data-theme="anteprima"] .date-badge b{font-size:1.45rem;color:#10233f;line-height:1}
-:root[data-theme="anteprima"] .date-badge small{color:#7a5510;font-weight:800;letter-spacing:.06em}
-:root[data-theme="anteprima"] .shift-main{flex:1;min-width:0}
-@media(max-width:640px){:root[data-theme="anteprima"] .user-chip{display:none}}
+#toast{border:1px solid var(--accent-line);border-radius:15px;bottom:110px}
 
-/* Calendario Anteprima: più contrasto libere / non indicate */
-:root[data-theme="anteprima"] .cal-day.sun{background:#fffdf8;border:2px dashed #c9b98f;color:#8a7a52;font-weight:700}
-:root[data-theme="anteprima"] .cal-day.sun.free{background:linear-gradient(180deg,#1e7d4f,#14532d);border:2px solid #14532d;color:#fff;box-shadow:0 4px 12px rgba(20,83,45,.35)}
-:root[data-theme="anteprima"] .cal-day{color:#c9bfa5}
-:root[data-theme="anteprima"] .legend span:nth-child(1) i{background:linear-gradient(180deg,#1e7d4f,#14532d)!important;border:2px solid #14532d}
-:root[data-theme="anteprima"] .legend span:nth-child(2) i{background:#fffdf8!important;border:2px dashed #c9b98f!important}
+/* Elementi dello stile unico */
+.seal{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(150deg,var(--accent2),var(--accent));font-size:1.25rem;margin-right:10px;box-shadow:0 10px 24px rgba(0,0,0,.35);vertical-align:middle}
+.brand-txt{display:inline-block;vertical-align:middle;line-height:1.15}
+.brand-txt small{display:block;color:var(--tabs-text);font-size:.78rem;font-weight:500;margin:0}
+.top-right{display:flex;align-items:center;gap:10px}
+.bell{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);border-radius:14px;padding:8px 11px}
+.user-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--header-text);border-radius:99px;padding:5px 14px 5px 5px;font-weight:700;font-size:.9rem}
+.user-chip i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#8a5aa8;color:#fff;font-style:normal;font-size:.8rem}
+.hello-date{display:block;color:var(--accent);font-weight:800;text-transform:capitalize;margin-bottom:2px}
+.pastor-card{background:var(--header-bg);border:0;border-radius:26px;padding:26px;box-shadow:0 24px 60px rgba(16,35,63,.20)}
+.pastor-card h3{color:var(--header-text);font-family:Georgia,serif;font-size:1.55rem}
+.pastor-card p{color:var(--tabs-text)}
+.pastor-tag{color:var(--header-sub)}
+.shift-card{display:flex;gap:14px}
+.date-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 58px;height:64px;background:var(--card2);border:1px solid var(--accent-line);border-radius:16px}
+.date-badge b{font-size:1.45rem;color:var(--text);line-height:1}
+.date-badge small{color:var(--accent);font-weight:800;letter-spacing:.06em}
+.shift-main{flex:1;min-width:0}
+@media(max-width:640px){.user-chip{display:none}}
+
+/* Calendario: più contrasto libere / non indicate */
+.cal-day.sun{background:var(--card);border:2px dashed var(--line);color:var(--muted);font-weight:700}
+.cal-day.sun.free{background:linear-gradient(180deg,#1e7d4f,#14532d);border:2px solid #14532d;color:#fff;box-shadow:0 4px 12px rgba(20,83,45,.35)}
+.cal-day{color:var(--cal-off)}
+.legend span:nth-child(1) i{background:linear-gradient(180deg,#1e7d4f,#14532d)!important;border:2px solid #14532d}
+.legend span:nth-child(2) i{background:var(--card)!important;border:2px dashed var(--line)!important}
 .pastor-card button.danger{background:var(--card);color:var(--bad);border:1.5px solid var(--bad);font-weight:800}
-:root[data-theme="anteprima"] .pastor-card .meta{color:#c9d4e8}
-:root[data-theme="anteprima"] .pastor-card button.danger{background:#fff;color:#b3372c;border:1.5px solid #e8a49b}
+.pastor-card .meta{color:var(--tabs-text)}
+.pastor-card button.danger{background:var(--card);color:var(--bad);border:1.5px solid var(--danger-line)}
 html,body{touch-action:pan-x pan-y}
