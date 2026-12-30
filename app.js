@@ -292,7 +292,7 @@
       : ' · solo responsabili';
     return `<div class="pastor-card"><div class="pastor-tag">📣 Dal Pastore${who} · ${fmtD(n.created_at)}</div>
       <h3>${esc(n.title)}</h3>${n.body ? `<p>${esc(n.body)}</p>` : ''}${stats}
-      ${isPastor() ? `<div class="row end" style="margin-top:8px"><button class="danger small" data-act="resendNews" data-id="${n.id}">↗ Rimanda ai nuovi</button><button class="danger small" data-act="delNews" data-id="${n.id}">Rimuovi</button></div>` : ''}</div>`;
+      ${isPastor() ? `<div class="row end" style="margin-top:8px">${rec.length ? '' : `<button class="danger small" data-act="resendNews" data-id="${n.id}">↗ Rimanda ai nuovi</button>`}<button class="danger small" data-act="delNews" data-id="${n.id}">Rimuovi</button></div>` : ''}</div>`;
   }
 
   const audience = (e) => (e.department_id ? deptPeople(e.department_id) : everyone());
