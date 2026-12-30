@@ -1341,7 +1341,7 @@
         title: role ? `Chi fa ${role.name}?` : 'Chi aggiungi al turno?', submit: 'Assegna',
         intro: dayLabel(day),
         fields: [{ name: 'user', label: 'Persona', type: 'select', required: true,
-          options: mems.map((m) => ({ v: m.user_id, l: `${nameOf(m.user_id)} · ${lbl[rank(m)]}${monthCount(m.user_id) ? ` · già ${monthCount(m.user_id)} ${monthCount(m.user_id) === 1 ? 'turno' : 'turni'} nel mese` : ''}` })) }],
+          options: mems.map((m) => ({ v: m.user_id, l: `${m.user_id === S.me.id ? 'Tu' : nameOf(m.user_id)} · ${lbl[rank(m)]}${monthCount(m.user_id) ? ` · già ${monthCount(m.user_id)} ${monthCount(m.user_id) === 1 ? 'turno' : 'turni'} nel mese` : ''}` })) }],
         onSubmit: async (f) => {
           await run(db.from('shift_assignments').insert({ shift_id: s.id, user_id: f.user, role_id: role ? role.id : null, status: 'pending' }));
           if (isPublished(s)) await notify([f.user], { kind: 'shift', title: `Sei di turno · ${deptName(s.department_id)}`,
