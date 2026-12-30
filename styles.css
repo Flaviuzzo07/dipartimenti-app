@@ -300,3 +300,6 @@ dialog{border-radius:22px}
 :root[data-theme="anteprima"] .cal-day{color:#c9bfa5}
 :root[data-theme="anteprima"] .legend span:nth-child(1) i{background:linear-gradient(180deg,#1e7d4f,#14532d)!important;border:2px solid #14532d}
 :root[data-theme="anteprima"] .legend span:nth-child(2) i{background:#fffdf8!important;border:2px dashed #c9b98f!important}
+.pastor-card button.danger{background:var(--card);color:var(--bad);border:1.5px solid var(--bad);font-weight:800}
+:root[data-theme="anteprima"] .pastor-card .meta{color:#c9d4e8}
+:root[data-theme="anteprima"] .pastor-card button.danger{background:#fff;color:#b3372c;border:1.5px solid #e8a49b}
